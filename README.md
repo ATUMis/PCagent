@@ -31,8 +31,8 @@
 
 ## 🖼 Скриншот
 
-<!-- Замени на реальный скриншот -->
-<!-- ![Скриншот](docs/screenshot.png) -->
+<img width="824" height="538" alt="image" src="https://github.com/user-attachments/assets/c2465fd2-a397-4227-8ca9-8030d749ed85" />
+
 
 > Тёмная тема в стиле **Tokyo Night**.
 
