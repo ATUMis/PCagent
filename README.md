@@ -49,7 +49,7 @@
 
 ```bash
 # 1. Клонируй репозиторий
-git clone https://github.com/ТВОЙ_НИК/pc-agent.git
+git clone https://github.com/ATUMis/pc-agent.git
 cd pc-agent
 
 # 2. Установи зависимости
