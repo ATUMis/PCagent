@@ -1,0 +1,36 @@
+name: PCagent tests
+
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+# Каждый push проверяем отдельно. В PR оставляем последний запуск.
+concurrency:
+  group: pcagent-tests-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tests:
+    name: Python 3.12 · unittest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Получить код
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Установить Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.16'
+
+      - name: Проверить синтаксис приложения
+        run: python -I -m py_compile pc_agent.py
+
+      - name: Запустить тесты и вывести сводку
+        run: python -I -B .github/scripts/run_tests.py
